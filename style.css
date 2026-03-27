@@ -1,0 +1,155 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #A6D8FF;
+    margin: 0;
+}
+
+.contenedor{
+    position: relative;
+
+}
+
+.superior{
+    position: absolute;
+    border-left: 180px solid transparent; 
+    border-right: 180px solid transparent;
+    border-top: 122px solid #F5A938;
+    border-bottom: 120px solid transparent;
+
+    transition: transform .75s;
+    transform-origin: top;
+}
+
+.mensaje{
+    position: absolute;
+    padding: 1.7rem;
+    line-height: 1.3rem;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: "Brush Script MT", cursive;
+    font-size: 18px;
+    background: #FAF5C8;
+    width: 360px;
+    height: 220px;
+    z-index: -1;
+    transition: transform 0.65s ease-in-out;
+}
+
+.mensaje:before{
+    content: "";
+    border-style: dotted;
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+}
+
+.mensaje p{
+    position: relative;
+    top: -15px;
+    text-align: center;
+    font-size: 1.0rem;
+}
+
+.carta{
+    border-left: 180px solid #F5D39F; 
+    border-right: 180px solid #f7b451;
+    border-top: 120px solid transparent;
+    border-bottom: 120px solid #F5D39F;
+}
+
+.bx{
+    position: absolute;
+    color: #BD3939;
+    right: 140px;
+    top: 65px;
+    font-size: 80px;
+    animation: palpitar 0.6s linear infinite;
+}
+
+.pdetalle{
+    margin-top: -10px;
+    font-size: 20px;
+}
+
+.botones{
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.boton{
+    padding: 10px 20px;
+    background:linear-gradient(#6AD5EB, #2990AB);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3)
+
+}
+
+.boton:hover{
+    background-position: 100%, 100%;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/*Javascrip*/
+
+.abrir-superior{
+    transform: rotateX(150deg);
+}
+
+.abrir-mensaje{
+    transform: translateY(-120px);
+}
+
+.bx-rotada{
+    color: #BD3939;
+    animation: none;
+}
+
+@keyframes palpitar {
+    0%{
+        transform: scale(1.07);
+    }
+
+    80%{
+        transform: scale(1.0);
+    }
+
+    100%{
+        transform: scale(1.08);
+    }
+
+}
+
+@media (max-width:768px){
+ 
+    .mensaje:before{
+        content: "";
+        border-style: dotted;
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        bottom: 10px;
+    }
+    
+    .mensaje p{
+        position: relative;
+        top: -15px;
+        text-align: center;
+        font-size: 1.0rem;
+    }
+}
